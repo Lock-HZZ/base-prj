@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zmyc.infrastructure.mapper.NodeOrderMapper">
+    
+    <!-- 批量更新节点订单释放信息 - 优化版本 -->
+    <update id="batchUpdateRelease">
+        UPDATE node_order no
+        INNER JOIN (
+            <foreach collection="ids" item="id" index="index" separator="UNION ALL">
+                SELECT 
+                    #{id} as id,
+                    #{releaseAmounts[${index}]} as release_amount,
+                    <choose>
+                        <when test="exitFlags.get(index)">
+                            #{updateTime} as exit_date_val
+                        </when>
+                        <otherwise>
+                            NULL as exit_date_val
+                        </otherwise>
+                    </choose>
+            </foreach>
+        ) tmp ON no.id = tmp.id
+        SET 
+            no.released = no.released + tmp.release_amount,
+            no.pending_release = no.pending_release - tmp.release_amount,
+            no.last_updated_date = #{updateTime},
+            no.exit_date = COALESCE(tmp.exit_date_val, no.exit_date)
+    </update>
+    
+</mapper>

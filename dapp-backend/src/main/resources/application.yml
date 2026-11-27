@@ -1,0 +1,43 @@
+server:
+  port: 9876
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: scan-block
+  
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/scan-block?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: scan-block
+    password: hYxGde3A5Mtij3Yk
+
+LOG_LEVEL: info
+
+web3:
+  url: https://virulent-dawn-owl.bsc.quiknode.pro/44ef5525be41bbcc0bb8c719a87bbc3c6242a3dc
+
+bamboo:
+  is-open: true
+  # 自动初始化表
+  auto-initialize-schema: true
+  # 自动初始化检查点
+  auto-initialize-check-point: false
+  # 自动启动引擎 自动扫快
+  auto-start-engine: false
+  # 扫描延迟启动
+  schedule-initial-seconds: 10
+  # 每隔5秒 扫描一次
+  schedule-delay-seconds: 5
+    #  blockchains:
+    #  bsc:
+    #  id: 56
+    #  rpc-node-url: https://virulent-dawn-owl.bsc.quiknode.pro/44ef5525be41bbcc0bb8c719a87bbc3c6242a3dc
+    #  event-listener:
+    #    contract-event-definitions:
+    #      "0xaA4C88Db5363F40b281F1f08589dA2C4F294F419":
+    #        - signature: "Swapped(address indexed user,address indexed tokenIn,uint256 amountIn,address indexed tokenOut,uint256 amountOut)"
+    #          signature-hash: "0x692315744755ee6d80decaeb993d4b1bb95ff5db042cc47b32d5a7d858b01902"
+    #         description: "卖出"
+
